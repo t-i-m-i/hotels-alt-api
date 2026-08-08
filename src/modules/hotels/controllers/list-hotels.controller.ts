@@ -1,14 +1,11 @@
-import type { FastifyReply, FastifyRequest } from 'fastify';
+import type { FastifyRequest } from 'fastify';
 import { pool } from '../../../db/pool.js';
-import type { ListHotelsQueryType } from '../schemas/hotel.schema.js';
+import type { ListHotelsQueryType, HotelRow } from '../schemas/hotel.schema.js';
 
-export async function listHotelsController(
-  request: FastifyRequest<{ Querystring: ListHotelsQueryType }>,
-  reply: FastifyReply
-) {
+export async function listHotelsController(request: FastifyRequest<{ Querystring: ListHotelsQueryType }>) {
   const search = request.query.search ?? null;
 
-  const result = await pool.query(
+  const result = await pool.query<HotelRow>(
     `SELECT id, name, description, location, latitude, longitude
      FROM hotels
      WHERE ($1::text IS NULL OR name ILIKE '%' || $1 || '%' OR location ILIKE '%' || $1 || '%')
@@ -24,5 +21,5 @@ export async function listHotelsController(
     geo: { latitude: row.latitude, longitude: row.longitude },
   }));
 
-  return reply.status(200).send(hotels);
+  return hotels;
 }
