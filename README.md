@@ -8,8 +8,7 @@ A small Fastify API serving hotel data. Sibling project to
 Building REST APIs with Fastify is my biggest professional project to
 date. This small demo only exercises a tiny slice of that work, but it
 exists to show the Fastify side of things — a real (if minimal) Fastify
-API with schema validation and a Postgres-backed data layer, rather than
-another mocked backend.
+API with schema validation and a Postgres-backed data layer.
 
 ## Stack
 
