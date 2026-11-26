@@ -38,6 +38,10 @@ app.register(cors, {
 app.register(helmet);
 
 // global error handler — catches thrown errors from route handlers
+// NOTE: this turns every error into a 500, including Fastify validation failures, which carry
+// statusCode 400. Bad input therefore shows up as a 500 with no message. To expose validation
+// errors, check `error.validation` first and reply with the error's own status and message;
+// keep the 500 for everything else.
 app.setErrorHandler((error, request, reply) => {
   request.log.error(error);
   if (reply.sent) return;
